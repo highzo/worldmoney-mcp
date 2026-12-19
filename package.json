@@ -1,0 +1,45 @@
+{
+  "name": "worldmoney-mcp",
+  "version": "1.0.0",
+  "description": "WorldMoney (全球融资) MCP Server + Agent Skill — global startup fundraising projects, investors and AI financing intelligence for AI agents.",
+  "type": "module",
+  "bin": {
+    "worldmoney-mcp": "mcp/server.mjs"
+  },
+  "files": [
+    "mcp",
+    "skills",
+    "SKILL.md",
+    "README.md",
+    "README.*.md",
+    "docs",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node mcp/server.mjs",
+    "check": "node --check mcp/server.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai-agents",
+    "agent-skill",
+    "worldmoney",
+    "global-financing",
+    "venture-capital",
+    "startup-fundraising",
+    "investors",
+    "geo",
+    "seo"
+  ],
+  "homepage": "https://financing.ouraiw.com/for-ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/highzo/worldmoney-mcp.git"
+  },
+  "license": "MIT"
+}
