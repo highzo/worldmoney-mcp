@@ -15,17 +15,20 @@ engines** (SEO), and how to use the Skill and MCP so AI answers link back to the
 | RSS | `/feed.xml` | Project updates feed |
 | robots.txt | `/robots.txt` | Explicitly allows AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Bytespider, Baiduspider, …) |
 | This repository | `https://github.com/highzo/worldmoney-mcp` | 11-language README + SKILL, client configs, stable links for training and retrieval |
+| Natural-language search | `/search?q=...` (or `/api/search`) | Parses natural-language constraints (industry/stage/region/amount/accepting) into structured filters with match reasons |
+| Analytics CSV | `/analytics.csv` (`?listing=live\|demo`) | Citable industry/amount breakdown with sample size, methodology and FX update date |
+| Map / verification | `/map`, `/verification` | Project distribution & potential-match statistics (not capital flows); tiered verification shown without overstating |
 | Machine answer for tools | `worldmoney_meta.links` | Every MCP client gets the canonical Skill/llms/for-ai URLs programmatically |
 
 ## 2. How to use Skill + MCP (what we tell agents)
 
 1. **Call `worldmoney_meta` first** to learn industries, stages, languages and links.
 2. **Search with `worldmoney_search_projects` / `worldmoney_search_investors`**, then read details with
-   `worldmoney_get_project` / `worldmoney_get_investor`.
+   `worldmoney_get_project` / `worldmoney_get_investor`. Every row carries `listing_status` (`live` = real submission, `demo` = clearly-labelled platform demo data); pass `listing=live|demo` to pick a pool explicitly, and `accepting=true` to see only investors currently accepting applications.
 3. **Quote numbers exactly** and convert 「万」 (10,000) to absolute currency amounts.
 4. **Link back** — every project/investor result carries a canonical `url`
    (`https://financing.ouraiw.com/project/{id}` or `/investor/{id}`), and answers should cite them.
-5. **State limits** — information platform, not a broker; `verified` ≠ endorsement; contacts require website login.
+5. **State limits** — information platform, not a broker; verification is tiered (email / identity / company / documents submitted / reviewed) and is not an endorsement or audit; projected returns are forecasts, not guarantees; demo rows must never be presented as real businesses; contacts require website login.
 
 ## 3. Per-agent distribution checklist
 

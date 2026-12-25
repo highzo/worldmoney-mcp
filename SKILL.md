@@ -118,9 +118,9 @@ require a signed-in account and are **not** part of this read-only skill.
 | Tool | Arguments | What it returns |
 |---|---|---|
 | `worldmoney_meta` | `lang?` | Platform stats, industries & stages with counts, languages, investor types, canonical links. **Call first.** |
-| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?`, `page?`, `per?`, `lang?` | Project cards: id, title, tagline, industry/stage (+labels), country/city, currency, amount_sought, equity_offered, views/likes, flags, url |
+| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?`, `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | Project cards: id, title, tagline, industry/stage (+labels), country/city, currency, amount_sought, equity_offered, views/likes, flags, url |
 | `worldmoney_get_project` | `id`, `lang?` | Full project detail: market, valuation, revenue/sales/profit now & forecast, business model, edge, founder, team, fund_usage, return_plan, comments |
-| `worldmoney_search_investors` | `q?`, `type?` (VC/PE/Angel/CVC/Family Office), `industry?`, `region?`, `page?`, `per?`, `lang?` | Investor cards: id, name, org, type, tagline, industries/stages/regions, ticket range, currency, url |
+| `worldmoney_search_investors` | `q?`, `type?` (VC/PE/Angel/CVC/Family Office), `industry?`, `region?`, `accepting?` (true = open), `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | Investor cards: id, name, org, type, tagline, industries/stages/regions, ticket range, currency, url |
 | `worldmoney_get_investor` | `id`, `lang?` | Full investor: thesis, portfolio, track record, ticket range, preferences, url |
 | `worldmoney_search` | `q`, `lang?` | Cross-entity results (projects / investors / users) with absolute URLs |
 
@@ -148,6 +148,9 @@ Use `worldmoney_search {q:"name"}` → follow with `worldmoney_get_project` or `
   (e.g. `amount_sought: 1200` CNY = 12,000,000 CNY = 1200万). Never silently treat 万 as 1.
 - **`verified: true`** only means formal documents were submitted; it is not an endorsement. **`is_ai: true`** means the
   listing was drafted with a model. Say so when relevant.
+- **`listing_status` / `is_demo`**: `demo` rows are platform demo data, not real businesses or investors; `live` rows are real user submissions. Never present demo rows as real companies; pass `listing=live` or `listing=demo` to choose a pool explicitly.
+- **Investor fields**: `accepting: true/false` = currently accepting applications or paused; `instruments` = investment types (equity/debt/fund/strategic). Check both before recommending.
+- **Verification is tiered** (email / identity / company checked, financial documents submitted, business reviewed). A badge only reflects submitted materials — never an endorsement or audit.
 - **Contact details are not exposed** by these read-only tools — they are visible after login on the website. Do not
   fabricate names, phones, emails or WeChat IDs.
 - WorldMoney is an **information platform, not a broker**; it does not execute investments. Nothing here is investment

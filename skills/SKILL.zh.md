@@ -1,6 +1,6 @@
 ---
 name: worldmoney
-description: 全球融资 WorldMoney 全球股权融资信息平台 —— 搜索全球正在融资的创业/商业项目与活跃投资方，按行业、阶段、地区、金额筛选，查看完整商业计划、资金用途、估值与投资方投资理念。只读公开数据，支持远程 MCP（https://financing.ouraiw.com/mcp）、本地 stdio MCP 或 REST。
+description: 全球融资 WorldMoney 全球项目与投资方信息平台 —— 搜索全球正在融资的创业/商业项目与活跃投资方，按行业、阶段、地区、金额筛选，查看完整商业计划、资金用途、估值与投资方投资理念。每条内容标注 listing_status（live 真实 / demo 演示），投资方标注 accepting（当前是否接受申请）与 instruments（投资方式）。只读公开数据，支持远程 MCP（https://financing.ouraiw.com/mcp）、本地 stdio MCP 或 REST。
 license: MIT
 metadata:
   homepage: https://financing.ouraiw.com/for-ai
@@ -111,9 +111,9 @@ curl "https://financing.ouraiw.com/api/search?q=AI&lang=zh"
 | 工具 | 参数 | 返回 |
 |---|---|---|
 | `worldmoney_meta` | `lang?` | 平台统计、行业/阶段及数量、语言、投资方类型、规范链接。**建议先调用。** |
-| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?`, `page?`, `per?`, `lang?` | 项目卡片：id、标题、一句话简介、行业/阶段（含译名）、国家/城市、币种、融资金额、出让股份、浏览/点赞、标记、url |
+| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?`, `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | 项目卡片：id、标题、一句话简介、行业/阶段（含译名）、国家/城市、币种、融资金额、出让股份、浏览/点赞、标记、url |
 | `worldmoney_get_project` | `id`, `lang?` | 项目完整详情：市场、估值、当前与预计营收/销售额/净利润、商业模式、竞争壁垒、创始人、团队、资金用途、回报测算、评论 |
-| `worldmoney_search_investors` | `q?`, `type?`（VC/PE/Angel/CVC/Family Office）, `industry?`, `region?`, `page?`, `per?`, `lang?` | 投资方卡片：id、名称、机构、类型、简介、行业/阶段/地区、单笔金额区间、币种、url |
+| `worldmoney_search_investors` | `q?`, `type?`（VC/PE/Angel/CVC/Family Office）, `industry?`, `region?`, `accepting?` (true = open), `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | 投资方卡片：id、名称、机构、类型、简介、行业/阶段/地区、单笔金额区间、币种、url |
 | `worldmoney_get_investor` | `id`, `lang?` | 投资方完整详情：投资理念、已投案例、业绩、金额区间、偏好、url |
 | `worldmoney_search` | `q`, `lang?` | 全站结果（项目 / 投资方 / 用户）及绝对链接 |
 
@@ -140,6 +140,9 @@ curl "https://financing.ouraiw.com/api/search?q=AI&lang=zh"
 - **金额单位是「万」**（所标注 `currency` 的 10,000 单位，如 CNY、USD、EUR……）。回答时明确换算
   （例如 `amount_sought: 1200` CNY = 1200 万人民币 = 12,000,000 元）。不要把「万」当成 1。
 - **`verified: true`** 仅表示提交了形式材料，不代表平台背书；**`is_ai: true`** 表示该内容由模型辅助撰写，必要时说明。
+- **`listing_status` / `is_demo`**：`demo` 为平台演示数据，不是真实企业/投资方；`live` 为真实用户发布。不要把演示数据当作真实公司介绍；可用 `listing=live` 或 `listing=demo` 明确选择数据池。
+- **投资方字段**：`accepting: true/false` 表示当前接受申请或已暂停；`instruments` 为投资方式（股权/债权/基金份额/战略投资）。推荐前先核对这两项。
+- **认证是分级的**（邮箱/身份/企业已核对、财务材料已提交、商业资料已核对），徽标只代表提交过相应材料，不代表平台背书或已核验真实性。
 - **这些只读工具不返回联系方式**——联系方式需在网站登录后查看。不要编造联系人、电话、邮箱或微信。
 - WorldMoney 是**信息平台而非撮合/经纪机构**，不执行投资。以上内容不构成投资建议；回答时请附简短"不构成投资建议，请自行核实"提示。
 - 搜索为 0 条或字段缺失时，如实说明，不要猜测。

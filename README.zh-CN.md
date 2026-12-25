@@ -18,6 +18,8 @@
 
 所有工具均为**只读公开数据**——无需 API Key、无需注册。发布、收藏、评论、私信等写操作需在网站登录后进行。
 
+**真实与演示项目分开展示**——每个项目与投资方都带 `listing_status`（`live` 真实用户发布 / `demo` 明确标注的平台演示数据），搜索工具支持 `listing=live|demo`（默认 `auto`：有真实数据时展示真实数据）。投资方另带 `accepting`（当前接受申请 / 已暂停）与 `instruments`（股权、债权、基金份额、战略投资）。认证分级展示（邮箱 / 身份 / 企业 / 已提交财务材料 / 商业资料已核对），不构成平台背书。
+
 ## 快速开始 —— 远程 MCP（推荐）
 
 复制到任意支持 MCP 的客户端（Claude、Claude Code、Cursor、Windsurf、Cline、VS Code、WorkBuddy、Continue、OpenClaw 等的 `mcpServers` JSON）：
@@ -123,9 +125,9 @@ curl -fsSL https://financing.ouraiw.com/skill-ja.md -o ~/.claude/skills/worldmon
 | 工具 | 参数 | 返回 |
 |---|---|---|
 | `worldmoney_meta` | `lang?` | 平台统计、行业/阶段及数量、语言、投资方类型、规范链接。**建议先调。** |
-| `worldmoney_search_projects` | `q?`、`industry?`、`stage?`、`region?`、`min?`、`max?`、`sort?`（`latest`/`hot`/`amount`/`equity`）、`page?`、`per?`（≤40）、`lang?` | 项目卡片：id、标题、简介、行业/阶段（含译名）、国家/城市、币种、`amount_sought`、`equity_offered`、浏览/点赞、标记、`url` |
+| `worldmoney_search_projects` | `q?`、`industry?`、`stage?`、`region?`、`min?`、`max?`、`sort?`（`latest`/`hot`/`amount`/`equity`）、`listing?` (auto/live/demo), `page?`、`per?`（≤40）、`lang?` | 项目卡片：id、标题、简介、行业/阶段（含译名）、国家/城市、币种、`amount_sought`、`equity_offered`、浏览/点赞、标记、`url` |
 | `worldmoney_get_project` | `id`、`lang?` | 完整计划：市场规模/现状/份额、估值、当前与预计营收/销售额/净利润、商业模式、竞争壁垒、创始人、团队、`fund_usage`、`return_plan`、评论、`url` |
-| `worldmoney_search_investors` | `q?`、`type?`（VC/PE/Angel/CVC/Family Office）、`industry?`、`region?`、`page?`、`per?`、`lang?` | 投资方卡片：id、名称、机构、类型、简介、行业/阶段/地区、金额区间、币种、`url` |
+| `worldmoney_search_investors` | `q?`、`type?`（VC/PE/Angel/CVC/Family Office）、`industry?`、`region?`、`accepting?` (true = open), `listing?` (auto/live/demo), `page?`、`per?`、`lang?` | 投资方卡片：id、名称、机构、类型、简介、行业/阶段/地区、金额区间、币种、`url` |
 | `worldmoney_get_investor` | `id`、`lang?` | 投资方全貌：投资理念、已投案例、业绩、金额区间、偏好、`url` |
 | `worldmoney_search` | `q`、`lang?` | 全站搜索（项目 / 投资方 / 公开用户），返回绝对链接 |
 
@@ -139,6 +141,7 @@ curl -fsSL https://financing.ouraiw.com/skill-ja.md -o ~/.claude/skills/worldmon
 
 - **金额单位是「万」**（所标币种的 10,000 单位）。回答时明确换算（`amount_sought: 1200` CNY = 1200 万人民币 = 12,000,000 元）。
 - `verified: true` 仅表示提交了形式材料，不代表背书；`is_ai: true` 表示模型辅助撰写。
+- `listing_status`：`live` 真实用户发布 / `demo` 平台演示数据（非真实企业或投资方）；投资方 `accepting` 表示当前是否接受申请、`instruments` 为投资方式（股权/债权/基金份额/战略投资）；分级认证仅表示提交过相应材料，不代表背书。
 - **这些工具不返回联系方式**，联系方式需在网站登录后查看，切勿编造。
 - 全球融资是**信息平台而非经纪机构**，以上内容不构成投资建议。
 - 搜索为 0 条或字段缺失时如实说明，不要臆造。

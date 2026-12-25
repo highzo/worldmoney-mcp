@@ -116,9 +116,9 @@ curl -fsSL https://financing.ouraiw.com/skill-ko.md -o ~/.claude/skills/worldmon
 | 도구 | 인자 | 반환 |
 |---|---|---|
 | `worldmoney_meta` | `lang?` | 통계, 업종·단계와 건수, 언어, 투자자 유형, 링크. **먼저 호출.** |
-| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?`(`latest`/`hot`/`amount`/`equity`), `page?`, `per?`(≤40), `lang?` | 프로젝트 카드(id, 제목, 태그라인, 업종/단계 라벨, 국가/도시, 통화, 모집 금액, 제공 지분, 조회/좋아요, 플래그, url) |
+| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?`(`latest`/`hot`/`amount`/`equity`), `listing?` (auto/live/demo), `page?`, `per?`(≤40), `lang?` | 프로젝트 카드(id, 제목, 태그라인, 업종/단계 라벨, 국가/도시, 통화, 모집 금액, 제공 지분, 조회/좋아요, 플래그, url) |
 | `worldmoney_get_project` | `id`, `lang?` | 상세(시장, 밸류에이션, 매출·이익 실적/예상, 모델, 우위, 창업자, 팀, 자금 용도, 회수, 댓글, url) |
-| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `page?`, `per?`, `lang?` | 투자자 카드(id, 이름, 기관, 유형, 태그라인, 업종/단계/지역, 티켓, 통화, url) |
+| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `accepting?` (true = open), `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | 투자자 카드(id, 이름, 기관, 유형, 태그라인, 업종/단계/지역, 티켓, 통화, url) |
 | `worldmoney_get_investor` | `id`, `lang?` | 투자자 상세(철학, 포트폴리오, 트랙 레코드, 티켓, url) |
 | `worldmoney_search` | `q`, `lang?` | 통합 검색(프로젝트/투자자/사용자)과 절대 URL |
 
@@ -126,6 +126,7 @@ curl -fsSL https://financing.ouraiw.com/skill-ko.md -o ~/.claude/skills/worldmon
 
 - **금액 단위는 '万'(표시 통화의 10,000 단위)**. 답변 시 반드시 환산(`amount_sought: 1200` CNY = 12,000,000 CNY).
 - `verified: true`는 서류 제출 의미일 뿐 추천이 아님. `is_ai: true`는 모델 보조 작성.
+- `listing_status`: `live`는 실제 사용자 게시물, `demo`는 플랫폼 데모 데이터(실제 기업·투자자 아님). 투자자는 `accepting`(현재 접수 여부)과 `instruments`(투자 방식)를 가지며, 단계별 인증은 제출 자료만 의미합니다.
 - **연락처는 반환되지 않음**(사이트 로그인 후 표시). 지어내지 말 것.
 - 정보 플랫폼이며 브로커·투자 자문이 아님.
 - 0건·누락 필드는 솔직히 말하고 추측하지 말 것.

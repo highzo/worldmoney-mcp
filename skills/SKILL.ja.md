@@ -111,9 +111,9 @@ curl "https://financing.ouraiw.com/api/search?q=AI&lang=ja"
 | ツール | 引数 | 返却内容 |
 |---|---|---|
 | `worldmoney_meta` | `lang?` | プラットフォーム統計、業種・ステージと件数、言語、投資家タイプ、リンク。**最初に呼び出す。** |
-| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?`, `page?`, `per?`, `lang?` | プロジェクトカード：id、タイトル、タグライン、業種／ステージ（ラベル付き）、国・都市、通貨、調達額、放出株式、閲覧／いいね、フラグ、url |
+| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?`, `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | プロジェクトカード：id、タイトル、タグライン、業種／ステージ（ラベル付き）、国・都市、通貨、調達額、放出株式、閲覧／いいね、フラグ、url |
 | `worldmoney_get_project` | `id`, `lang?` | プロジェクト詳細：市場、バリュエーション、売上・利益（実績／予測）、ビジネスモデル、優位性、創業者、チーム、資金使途、リターン試算、コメント |
-| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `page?`, `per?`, `lang?` | 投資家カード：id、名称、機関、タイプ、タグライン、業種／ステージ／地域、チケットレンジ、通貨、url |
+| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `accepting?` (true = open), `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | 投資家カード：id、名称、機関、タイプ、タグライン、業種／ステージ／地域、チケットレンジ、通貨、url |
 | `worldmoney_get_investor` | `id`, `lang?` | 投資家詳細：投資哲学、ポートフォリオ、トラックレコード、チケットレンジ、url |
 | `worldmoney_search` | `q`, `lang?` | 横断検索（プロジェクト／投資家／ユーザー）と絶対 URL |
 
@@ -129,6 +129,9 @@ curl "https://financing.ouraiw.com/api/search?q=AI&lang=ja"
 
 - **金額の単位は「万」**（表示通貨の 10,000 単位）。回答時は換算を明記（例：`amount_sought: 1200` CNY = 1200 万人民元）。「万」を 1 として扱わない。
 - **`verified: true`** は形式書類の提出を意味するだけで推薦ではありません。**`is_ai: true`** はモデル支援で作成された掲載です。
+- **`listing_status` / `is_demo`**：`demo` はプラットフォームのデモデータで実在の企業・投資家ではありません。`live` は実ユーザーの投稿です。デモを実在企業として紹介せず、`listing=live` / `listing=demo` で対象を明示してください。
+- **投資家フィールド**：`accepting: true/false` は現在申請受付中か停止中か、`instruments` は投資方法（株式/債権/ファンド/戦略投資）です。推薦前に両方を確認してください。
+- **認証は段階制**（メール/本人/法人確認、財務資料提出、事業資料確認）。バッジは提出資料を示すだけで、推薦や監査済みを意味しません。
 - **連絡先は返却されません**（サイトでログイン後に表示）。氏名・電話・メール・WeChat を捏造しないこと。
 - WorldMoney は**情報プラットフォームでありブローカーではありません**。投資助言ではありません。必要に応じて「投資助言ではない／独自に確認」と付記。
 - 0 件や欠損項目は正直に伝え、推測で補わない。数値と id は正確に保つ。

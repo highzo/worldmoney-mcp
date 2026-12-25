@@ -111,9 +111,9 @@ curl "https://financing.ouraiw.com/api/search?q=AI&lang=es"
 | Herramienta | Argumentos | Devuelve |
 |---|---|---|
 | `worldmoney_meta` | `lang?` | Estadísticas, sectores y etapas con conteos, idiomas, tipos de inversor, enlaces. **Llamar primero.** |
-| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?`, `page?`, `per?`, `lang?` | Fichas de proyecto: id, título, eslogan, sector/etapa (etiquetas), país/ciudad, moneda, monto, participación, vistas/likes, banderas, url |
+| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?`, `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | Fichas de proyecto: id, título, eslogan, sector/etapa (etiquetas), país/ciudad, moneda, monto, participación, vistas/likes, banderas, url |
 | `worldmoney_get_project` | `id`, `lang?` | Proyecto completo: mercado, valoración, ingresos/beneficio actuales y previstos, modelo, ventaja, fundador, equipo, uso de fondos, retorno, comentarios |
-| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `page?`, `per?`, `lang?` | Fichas de inversor: id, nombre, organización, tipo, eslogan, sectores/etapas/regiones, ticket, moneda, url |
+| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `accepting?` (true = open), `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | Fichas de inversor: id, nombre, organización, tipo, eslogan, sectores/etapas/regiones, ticket, moneda, url |
 | `worldmoney_get_investor` | `id`, `lang?` | Inversor completo: tesis, portafolio, track record, ticket, url |
 | `worldmoney_search` | `q`, `lang?` | Resultados transversales (proyectos / inversores / usuarios) con URL absolutas |
 
@@ -129,6 +129,9 @@ curl "https://financing.ouraiw.com/api/search?q=AI&lang=es"
 
 - **Los montos están en unidades de 10.000 (万)** de la moneda indicada. Convierta explícitamente al responder (p. ej. `amount_sought: 1200` CNY = 12.000.000 CNY). Nunca trate 万 como 1.
 - **`verified: true`** solo indica que se presentaron documentos formales; no es un aval. **`is_ai: true`** indica publicación asistida por modelo.
+- **`listing_status` / `is_demo`**: `demo` son datos de demostración de la plataforma, no empresas/inversores reales; `live` son envíos reales de usuarios. Nunca presentes una ficha demo como real; usa `listing=live` o `listing=demo` para elegir el conjunto explícitamente.
+- **Campos de inversor**: `accepting: true/false` = acepta solicitudes actualmente o en pausa; `instruments` = tipos de inversión (capital/deuda/fondo/estratégico). Revisa ambos antes de recomendar.
+- **La verificación es por niveles** (correo / identidad / empresa comprobados, documentos financieros presentados, negocio revisado). Una insignia solo refleja materiales presentados, nunca un aval ni una auditoría.
 - **Los datos de contacto no se exponen** (visibles tras iniciar sesión en el sitio). No invente nombres, teléfonos, correos ni WeChat.
 - WorldMoney es una **plataforma de información, no un bróker**; no es asesoría de inversión. Añada una breve nota de «verificar de forma independiente».
 - Si hay 0 resultados o falta un campo, dígalo; no adivine. Mantenga cifras e ids exactos.

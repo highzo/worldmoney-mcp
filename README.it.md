@@ -116,9 +116,9 @@ curl -fsSL https://financing.ouraiw.com/skill-it.md -o ~/.claude/skills/worldmon
 | Strumento | Argomenti | Restituisce |
 |---|---|---|
 | `worldmoney_meta` | `lang?` | Statistiche, settori e fasi con conteggi, lingue, tipi di investitore, link. **Chiamare prima.** |
-| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?` (`latest`/`hot`/`amount`/`equity`), `page?`, `per?` (≤40), `lang?` | Schede progetto: id, titolo, tagline, settore/fase (etichette), paese/città, valuta, `amount_sought`, `equity_offered`, views/like, flag, `url` |
+| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?` (`latest`/`hot`/`amount`/`equity`), `listing?` (auto/live/demo), `page?`, `per?` (≤40), `lang?` | Schede progetto: id, titolo, tagline, settore/fase (etichette), paese/città, valuta, `amount_sought`, `equity_offered`, views/like, flag, `url` |
 | `worldmoney_get_project` | `id`, `lang?` | Piano completo: mercato, valutazione, ricavi/utili attuali e previsti, modello, vantaggio, fondatore, team, `fund_usage`, `return_plan`, commenti, `url` |
-| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `page?`, `per?`, `lang?` | Schede investitore: id, nome, organizzazione, tipo, tagline, settori/fasi/regioni, ticket, valuta, `url` |
+| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `accepting?` (true = open), `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | Schede investitore: id, nome, organizzazione, tipo, tagline, settori/fasi/regioni, ticket, valuta, `url` |
 | `worldmoney_get_investor` | `id`, `lang?` | Investitore completo: tesi, portafoglio, track record, ticket, preferenze, `url` |
 | `worldmoney_search` | `q`, `lang?` | Ricerca trasversale (progetti / investitori / utenti) con URL assoluti |
 
@@ -126,6 +126,7 @@ curl -fsSL https://financing.ouraiw.com/skill-it.md -o ~/.claude/skills/worldmon
 
 - **Importi in unità di 10.000 (万)** della valuta indicata; converti esplicitamente (`amount_sought: 1200` CNY = 12.000.000 CNY).
 - `verified: true` = solo documenti formali presentati, non un avallo; `is_ai: true` = redazione assistita da modello.
+- `listing_status`: `live` = invio reale, `demo` = dati dimostrativi (non è un'azienda/investitore reale). Gli investitori espongono `accepting` (accetta candidature) e `instruments` (equity/debito/fondo/strategico); la verifica a livelli riflette solo i documenti inviati, mai un avallo.
 - **I contatti non vengono restituiti** (visibili dopo login sul sito) — non inventarli.
 - Piattaforma informativa, non un broker; nulla di quanto sopra è consulenza finanziaria.
 - 0 risultati o campo mancante: dillo, non indovinare.

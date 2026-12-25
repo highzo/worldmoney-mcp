@@ -19,6 +19,8 @@ Languages: **English** · [简体中文](./README.zh-CN.md) · [日本語](./REA
 All tools are **read-only public data** — no API key, no sign-up. Write actions (publishing, favorites, comments,
 messages) stay on the website behind a signed-in account.
 
+**Real and demo listings are separated** — every project and investor carries `listing_status` (`live` = real user submission, `demo` = clearly-labelled platform demo data) and the search tools accept `listing=live|demo` (default `auto`: live when any live record exists). Investors also expose `accepting` (currently accepting applications / paused) and `instruments` (equity, debt, fund, strategic). Verification is tiered (email / identity / company / documents submitted / reviewed) and is never an endorsement.
+
 ## Quick start — Remote MCP (recommended)
 
 Copy this into any MCP-capable client (`mcpServers` JSON form used by Claude, Claude Code, Cursor, Windsurf, Cline,
@@ -126,9 +128,9 @@ Cursor: project rules, Codex: `AGENTS.md`), or simply tell the model: *“Read h
 | Tool | Arguments | What it returns |
 |---|---|---|
 | `worldmoney_meta` | `lang?` | Platform stats, industries & stages with counts, languages, investor types, canonical links. **Call first.** |
-| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?` (`latest`/`hot`/`amount`/`equity`), `page?`, `per?` (≤40), `lang?` | Project cards: id, title, tagline, industry/stage (+ localized labels), country/city, currency, `amount_sought`, `equity_offered`, views/likes, flags, `url` |
+| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?` (`latest`/`hot`/`amount`/`equity`), `listing?` (auto/live/demo), `page?`, `per?` (≤40), `lang?` | Project cards: id, title, tagline, industry/stage (+ localized labels), country/city, currency, `amount_sought`, `equity_offered`, views/likes, flags, `url` |
 | `worldmoney_get_project` | `id`, `lang?` | Full plan: market size/status/share, valuation, current & forecast revenue/sales/profit, business model, edge, founder, team, `fund_usage`, `return_plan`, comments, `url` |
-| `worldmoney_search_investors` | `q?`, `type?` (VC/PE/Angel/CVC/Family Office), `industry?`, `region?`, `page?`, `per?`, `lang?` | Investor cards: id, name, org, type, tagline, industries/stages/regions, ticket range, currency, `url` |
+| `worldmoney_search_investors` | `q?`, `type?` (VC/PE/Angel/CVC/Family Office), `industry?`, `region?`, `accepting?` (true = open), `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | Investor cards: id, name, org, type, tagline, industries/stages/regions, ticket range, currency, `url` |
 | `worldmoney_get_investor` | `id`, `lang?` | Full investor: thesis, portfolio, track record, ticket range, preferences, `url` |
 | `worldmoney_search` | `q`, `lang?` | Cross-entity search (projects / investors / public users) with absolute URLs |
 
@@ -142,6 +144,7 @@ Cursor: project rules, Codex: `AGENTS.md`), or simply tell the model: *“Read h
 
 - **Amounts are in units of 10,000 (万)** of the stated currency. Convert explicitly (`amount_sought: 1200` CNY = 12,000,000 CNY).
 - `verified: true` only means formal documents were submitted — not an endorsement. `is_ai: true` means model-assisted drafting.
+- `listing_status`: `live` = real user submission, `demo` = platform demo data (not a real business/investor). Investors expose `accepting` (currently accepting applications) and `instruments` (equity/debt/fund/strategic). Tiered verification only reflects submitted materials, never an endorsement.
 - **Contacts are not returned** by these tools; they require a signed-in website account. Never fabricate them.
 - WorldMoney is an **information platform, not a broker**, and nothing here is investment advice.
 - If a search returns 0 rows or a field is missing, say so — do not invent data.

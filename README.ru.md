@@ -116,9 +116,9 @@ curl -fsSL https://financing.ouraiw.com/skill-ru.md -o ~/.claude/skills/worldmon
 | Инструмент | Аргументы | Возвращает |
 |---|---|---|
 | `worldmoney_meta` | `lang?` | Статистика, отрасли и стадии со счётчиками, языки, типы инвесторов, ссылки. **Вызывать первым.** |
-| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?` (`latest`/`hot`/`amount`/`equity`), `page?`, `per?` (≤40), `lang?` | Карточки проектов: id, название, слоган, отрасль/стадия (подписи), страна/город, валюта, `amount_sought`, `equity_offered`, просмотры/лайки, флаги, `url` |
+| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?` (`latest`/`hot`/`amount`/`equity`), `listing?` (auto/live/demo), `page?`, `per?` (≤40), `lang?` | Карточки проектов: id, название, слоган, отрасль/стадия (подписи), страна/город, валюта, `amount_sought`, `equity_offered`, просмотры/лайки, флаги, `url` |
 | `worldmoney_get_project` | `id`, `lang?` | Полный план: рынок, оценка, выручка/прибыль (текущие и прогноз), модель, преимущество, основатель, команда, `fund_usage`, `return_plan`, комментарии, `url` |
-| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `page?`, `per?`, `lang?` | Карточки инвесторов: id, имя, организация, тип, слоган, отрасли/стадии/регионы, чек, валюта, `url` |
+| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `accepting?` (true = open), `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | Карточки инвесторов: id, имя, организация, тип, слоган, отрасли/стадии/регионы, чек, валюта, `url` |
 | `worldmoney_get_investor` | `id`, `lang?` | Инвестор полностью: тезис, портфель, трек-рекорд, чек, предпочтения, `url` |
 | `worldmoney_search` | `q`, `lang?` | Сквозной поиск (проекты / инвесторы / пользователи) с абсолютными URL |
 
@@ -126,6 +126,7 @@ curl -fsSL https://financing.ouraiw.com/skill-ru.md -o ~/.claude/skills/worldmon
 
 - **Суммы в единицах по 10 000 (万)** указанной валюты; пересчитывайте явно (`amount_sought: 1200` CNY = 12 000 000 CNY).
 - `verified: true` = только поданы формальные документы, не рекомендация; `is_ai: true` = текст составлен с помощью модели.
+- `listing_status`: `live` — реальная публикация, `demo` — демоданные (не реальная компания/инвестор). У инвесторов есть `accepting` (принимает заявки) и `instruments` (доля/долг/фонд/стратегический); многоуровневая верификация отражает лишь поданные материалы, не рекомендацию.
 - **Контакты не возвращаются** (видны после входа на сайт) — не выдумывайте их.
 - Информационная платформа, не брокер; это не инвестиционная рекомендация.
 - При 0 результатах или отсутствии поля — скажите честно, не угадывайте.

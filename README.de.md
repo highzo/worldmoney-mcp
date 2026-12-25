@@ -116,9 +116,9 @@ curl -fsSL https://financing.ouraiw.com/skill-de.md -o ~/.claude/skills/worldmon
 | Tool | Argumente | Rückgabe |
 |---|---|---|
 | `worldmoney_meta` | `lang?` | Statistik, Branchen & Phasen mit Zählern, Sprachen, Investorentypen, Links. **Zuerst aufrufen.** |
-| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?` (`latest`/`hot`/`amount`/`equity`), `page?`, `per?` (≤40), `lang?` | Projektkarten: id, Titel, Tagline, Branche/Phase (Labels), Land/Stadt, Währung, `amount_sought`, `equity_offered`, Views/Likes, Flags, `url` |
+| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?` (`latest`/`hot`/`amount`/`equity`), `listing?` (auto/live/demo), `page?`, `per?` (≤40), `lang?` | Projektkarten: id, Titel, Tagline, Branche/Phase (Labels), Land/Stadt, Währung, `amount_sought`, `equity_offered`, Views/Likes, Flags, `url` |
 | `worldmoney_get_project` | `id`, `lang?` | Vollständiger Plan: Markt, Bewertung, Umsatz/Gewinn aktuell & Prognose, Modell, Vorteil, Gründer, Team, `fund_usage`, `return_plan`, Kommentare, `url` |
-| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `page?`, `per?`, `lang?` | Investorenkarten: id, Name, Organisation, Typ, Tagline, Branchen/Phasen/Regionen, Ticket, Währung, `url` |
+| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `accepting?` (true = open), `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | Investorenkarten: id, Name, Organisation, Typ, Tagline, Branchen/Phasen/Regionen, Ticket, Währung, `url` |
 | `worldmoney_get_investor` | `id`, `lang?` | Investorendetail: These, Portfolio, Track Record, Ticket, Präferenzen, `url` |
 | `worldmoney_search` | `q`, `lang?` | Übergreifende Suche (Projekte / Investoren / Nutzer) mit absoluten URLs |
 
@@ -126,6 +126,7 @@ curl -fsSL https://financing.ouraiw.com/skill-de.md -o ~/.claude/skills/worldmon
 
 - **Beträge in Einheiten von 10.000 (万)** der angegebenen Währung; explizit umrechnen (`amount_sought: 1200` CNY = 12.000.000 CNY).
 - `verified: true` = nur formale Unterlagen eingereicht, keine Empfehlung; `is_ai: true` = modellgestützte Erstellung.
+- `listing_status`: `live` = echter Nutzereintrag, `demo` = Demodaten (kein echtes Unternehmen/Investor). Investoren haben `accepting` (nimmt Bewerbungen an) und `instruments` (Eigenkapital/Fremdkapital/Fonds/strategisch); gestufte Verifizierung zeigt nur eingereichte Unterlagen, keine Empfehlung.
 - **Kontaktdaten werden nicht ausgegeben** (nur nach Login auf der Website) — niemals erfinden.
 - Informationsplattform, kein Broker; keine Anlageberatung.
 - 0 Treffer oder fehlende Felder ehrlich nennen, nicht raten.

@@ -1,6 +1,6 @@
 {
   "name": "worldmoney-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "WorldMoney (全球融资) MCP Server + Agent Skill — global startup fundraising projects, investors and AI financing intelligence for AI agents.",
   "type": "module",
   "bin": {

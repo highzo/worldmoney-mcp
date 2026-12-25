@@ -117,9 +117,9 @@ curl -fsSL https://financing.ouraiw.com/skill-ar.md -o ~/.claude/skills/worldmon
 | الأداة | المعاملات | ما تعيده |
 |---|---|---|
 | `worldmoney_meta` | `lang?` | إحصاءات المنصة، القطاعات والمراحل مع الأعداد، اللغات، أنواع المستثمرين، الروابط. **استدعها أولًا.** |
-| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?` (`latest`/`hot`/`amount`/`equity`), `page?`, `per?` (≤40), `lang?` | بطاقات المشاريع: id، العنوان، الشعار، القطاع/المرحلة (مع الترجمة)، الدولة/المدينة، العملة، `amount_sought`، `equity_offered`، المشاهدات/الإعجابات، العلامات، `url` |
+| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?` (`latest`/`hot`/`amount`/`equity`), `listing?` (auto/live/demo), `page?`, `per?` (≤40), `lang?` | بطاقات المشاريع: id، العنوان، الشعار، القطاع/المرحلة (مع الترجمة)، الدولة/المدينة، العملة، `amount_sought`، `equity_offered`، المشاهدات/الإعجابات، العلامات، `url` |
 | `worldmoney_get_project` | `id`, `lang?` | الخطة الكاملة: السوق، التقييم، الإيرادات/الأرباح الحالية والمتوقعة، نموذج العمل، الميزة، المؤسس، الفريق، `fund_usage`، `return_plan`، التعليقات، `url` |
-| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `page?`, `per?`, `lang?` | بطاقات المستثمرين: id، الاسم، المؤسسة، النوع، الشعار، القطاعات/المراحل/المناطق، الشيك، العملة، `url` |
+| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `accepting?` (true = open), `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | بطاقات المستثمرين: id، الاسم، المؤسسة، النوع، الشعار، القطاعات/المراحل/المناطق، الشيك، العملة، `url` |
 | `worldmoney_get_investor` | `id`, `lang?` | المستثمر بالكامل: الأطروحة، المحفظة، السجل، الشيك، التفضيلات، `url` |
 | `worldmoney_search` | `q`, `lang?` | بحث شامل (مشاريع / مستثمرون / مستخدمون) بروابط مطلقة |
 
@@ -127,6 +127,7 @@ curl -fsSL https://financing.ouraiw.com/skill-ar.md -o ~/.claude/skills/worldmon
 
 - **المبالغ بوحدات 10,000 (万)** من العملة المذكورة؛ حوّل بوضوح (`amount_sought: 1200` CNY = 12,000,000 CNY).
 - `verified: true` = تقديم مستندات شكلية فقط وليست تزكية؛ `is_ai: true` = صياغة بمساعدة نموذج.
+- `listing_status`: `live` منشور حقيقي، `demo` بيانات عرضية (ليست شركة/مستثمراً حقيقياً). لدى المستثمرين `accepting` (يقبل الطلبات) و`instruments` (أسهم/دين/صندوق/استراتيجي)؛ التحقق المتدرج يعكس المواد المقدمة فقط وليس تزكية.
 - **لا تُعاد بيانات الاتصال** (تظهر بعد تسجيل الدخول في الموقع) — لا تختلقها.
 - منصة معلومات وليست وسيطًا؛ وليست استشارة استثمارية.
 - عند 0 نتيجة أو حقل ناقص فاذكر ذلك بصراحة ولا تخمّن.

@@ -111,9 +111,9 @@ curl "https://financing.ouraiw.com/api/search?q=AI&lang=ko"
 | 도구 | 인자 | 반환 |
 |---|---|---|
 | `worldmoney_meta` | `lang?` | 플랫폼 통계, 업종·단계와 건수, 언어, 투자자 유형, 링크. **먼저 호출.** |
-| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?`, `page?`, `per?`, `lang?` | 프로젝트 카드: id, 제목, 태그라인, 업종/단계(라벨), 국가/도시, 통화, 모집 금액, 제공 지분, 조회/좋아요, 플래그, url |
+| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?`, `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | 프로젝트 카드: id, 제목, 태그라인, 업종/단계(라벨), 국가/도시, 통화, 모집 금액, 제공 지분, 조회/좋아요, 플래그, url |
 | `worldmoney_get_project` | `id`, `lang?` | 프로젝트 상세: 시장, 밸류에이션, 매출/이익(현재·예상), 비즈니스 모델, 경쟁 우위, 창업자, 팀, 자금 용도, 회수 시나리오, 댓글 |
-| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `page?`, `per?`, `lang?` | 투자자 카드: id, 이름, 기관, 유형, 태그라인, 업종/단계/지역, 티켓 범위, 통화, url |
+| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `accepting?` (true = open), `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | 투자자 카드: id, 이름, 기관, 유형, 태그라인, 업종/단계/지역, 티켓 범위, 통화, url |
 | `worldmoney_get_investor` | `id`, `lang?` | 투자자 상세: 투자 철학, 포트폴리오, 트랙 레코드, 티켓 범위, url |
 | `worldmoney_search` | `q`, `lang?` | 통합 결과(프로젝트/투자자/사용자)와 절대 URL |
 
@@ -129,6 +129,9 @@ curl "https://financing.ouraiw.com/api/search?q=AI&lang=ko"
 
 - **금액 단위는 '万'(1만)** — 표시 통화의 10,000 단위. 답변 시 환산을 명시(예: `amount_sought: 1200` CNY = 1,200만 위안). '万'을 1로 취급하지 마십시오.
 - **`verified: true`**는 형식 서류 제출을 의미할 뿐 추천이 아닙니다. **`is_ai: true`**는 모델 보조 작성 게시물입니다.
+- **`listing_status` / `is_demo`**: `demo`는 플랫폼 데모 데이터로 실제 기업·투자자가 아니며, `live`는 실제 사용자 게시물입니다. 데모를 실제 기업으로 소개하지 말고 `listing=live` 또는 `listing=demo`로 대상을 명확히 지정하세요.
+- **투자자 필드**: `accepting: true/false`는 현재 신청 접수 여부, `instruments`는 투자 방식(지분/채권/펀드/전략적 투자)입니다. 추천 전에 두 항목을 확인하세요.
+- **인증은 단계별**입니다(이메일/신원/기업 확인, 재무자료 제출, 사업자료 검토). 배지는 제출 자료만 나타내며 추천이나 감사를 의미하지 않습니다.
 - **연락처는 반환되지 않습니다**(사이트 로그인 후 표시). 이름·전화·이메일·위챗을 지어내지 마십시오.
 - WorldMoney는 **정보 플랫폼이며 브로커가 아닙니다**. 투자 자문이 아니며 필요 시 "투자 자문 아님/직접 확인" 문구를 붙이십시오.
 - 결과 0건이나 누락 필드는 솔직히 말하고 추측하지 마십시오. 숫자와 id는 정확히 유지.

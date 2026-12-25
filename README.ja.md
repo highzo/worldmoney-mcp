@@ -117,9 +117,9 @@ curl -fsSL https://financing.ouraiw.com/skill-ja.md -o ~/.claude/skills/worldmon
 | ツール | 引数 | 返却 |
 |---|---|---|
 | `worldmoney_meta` | `lang?` | 統計、業種・ステージと件数、言語、投資家タイプ、リンク。**最初に呼ぶ。** |
-| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?` (`latest`/`hot`/`amount`/`equity`), `page?`, `per?` (≤40), `lang?` | プロジェクトカード（id、タイトル、タグライン、業種/ステージとラベル、国・都市、通貨、調達額、放出株式、閲覧/いいね、フラグ、url） |
+| `worldmoney_search_projects` | `q?`, `industry?`, `stage?`, `region?`, `min?`, `max?`, `sort?` (`latest`/`hot`/`amount`/`equity`), `listing?` (auto/live/demo), `page?`, `per?` (≤40), `lang?` | プロジェクトカード（id、タイトル、タグライン、業種/ステージとラベル、国・都市、通貨、調達額、放出株式、閲覧/いいね、フラグ、url） |
 | `worldmoney_get_project` | `id`, `lang?` | 詳細（市場、バリュエーション、売上・利益の実績/予測、ビジネスモデル、優位性、創業者、チーム、資金使途、リターン、コメント、url） |
-| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `page?`, `per?`, `lang?` | 投資家カード（id、名称、機関、タイプ、タグライン、業種/ステージ/地域、チケット、通貨、url） |
+| `worldmoney_search_investors` | `q?`, `type?`, `industry?`, `region?`, `accepting?` (true = open), `listing?` (auto/live/demo), `page?`, `per?`, `lang?` | 投資家カード（id、名称、機関、タイプ、タグライン、業種/ステージ/地域、チケット、通貨、url） |
 | `worldmoney_get_investor` | `id`, `lang?` | 投資家詳細（投資哲学、ポートフォリオ、実績、チケット、url） |
 | `worldmoney_search` | `q`, `lang?` | 横断検索（プロジェクト/投資家/ユーザー）と絶対 URL |
 
@@ -127,6 +127,7 @@ curl -fsSL https://financing.ouraiw.com/skill-ja.md -o ~/.claude/skills/worldmon
 
 - **金額は「万」（表示通貨の 10,000 単位）**。回答時は必ず換算（`amount_sought: 1200` CNY = 12,000,000 CNY）。
 - `verified: true` は書類提出の意味のみ、推薦ではない。`is_ai: true` はモデル支援の掲載。
+- `listing_status`：`live` は実ユーザー投稿、`demo` はプラットフォームのデモデータ（実在の企業・投資家ではない）。投資家は `accepting`（現在受付中か）と `instruments`（投資方法）を持ち、段階制の認証は提出資料を示すだけで推薦ではない。
 - **連絡先は返却されません**（サイトログイン後に表示）。捏造しないこと。
 - 情報プラットフォームでありブローカーではなく、投資助言ではありません。
 - 0 件・欠損は正直に伝え、推測で補わないこと。

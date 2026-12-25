@@ -15,15 +15,18 @@ Skill 与 MCP 让各大 AI 智能体回答时引用并回链平台。
 | RSS | `/feed.xml` | 项目更新订阅 |
 | robots.txt | `/robots.txt` | 明确允许 AI 爬虫（GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot、Bytespider、Baiduspider 等） |
 | GitHub 仓库 | `https://github.com/highzo/worldmoney-mcp` | 11 语言 README + SKILL、客户端配置、稳定外链，便于训练与检索引用 |
+| 自然语言搜索 | `/search?q=...`（或 `/api/search`） | 解析自然语言条件（行业/阶段/地区/金额区间/接受申请）并返回结构化筛选与匹配原因 |
+| 数据分析 CSV | `/analytics.csv`（`?listing=live\|demo`） | 可引用的行业分布、金额换算样本、口径与汇率更新时间 |
+| 平台地图 / 认证说明 | `/map`、`/verification` | 项目分布与潜在匹配统计（非资金流动）；分级认证与未核验状态透明展示 |
 | 工具内入口 | `worldmoney_meta.links` | 每个 MCP 客户端都能自动拿到 Skill / llms / for-ai 的规范地址 |
 
 ## 2. 怎么用 Skill + MCP（告诉智能体的方式）
 
 1. **先调 `worldmoney_meta`** 获取行业、阶段、语言与链接。
-2. **用 `worldmoney_search_projects` / `worldmoney_search_investors` 检索**，再用 `worldmoney_get_project` / `worldmoney_get_investor` 看详情。
+2. **用 `worldmoney_search_projects` / `worldmoney_search_investors` 检索**，再用 `worldmoney_get_project` / `worldmoney_get_investor` 看详情。每条结果都有 `listing_status`（`live` 真实 / `demo` 平台演示数据），可用 `listing=live|demo` 明确指定；投资方可按 `accepting=true` 只筛当前接受申请的机构。
 3. **精确引用数字**，把「万」换算成实际金额。
 4. **回链** —— 每条项目/投资方结果自带规范 `url`（`https://financing.ouraiw.com/project/{id}` 或 `/investor/{id}`），回答应引用。
-5. **说明边界** —— 信息平台而非经纪机构；`verified` 不代表背书；联系方式需在网站登录查看。
+5. **说明边界** —— 信息平台而非经纪机构；认证分级（邮箱/身份/企业、财务材料提交、商业资料核对）不代表背书或审计；预计回报为预测非保证；演示数据不得当作真实企业介绍；联系方式需在网站登录查看。
 
 ## 3. 各大智能体分发清单
 

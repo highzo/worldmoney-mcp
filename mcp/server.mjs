@@ -12,7 +12,7 @@
 
 import readline from 'node:readline';
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const BASE = (process.env.WORLDMONEY_BASE || 'https://financing.ouraiw.com').replace(/\/+$/, '');
 const SITE = BASE;
 const SUPPORTED_PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
@@ -38,7 +38,7 @@ const TOOLS = [
     name: 'worldmoney_search_projects',
     title: 'Search fundraising projects',
     description:
-      'Search live startup / business fundraising projects on WorldMoney. Filter by keyword, industry, stage, region (country or city), amount range in units of 10,000 (万) of the project currency, and sort by latest, hot, amount or equity. Returns brief cards with ids; use worldmoney_get_project for the full business plan.',
+      'Search published fundraising projects on WorldMoney. Filter by keyword, industry, stage, region (country or city), amount range in units of 10,000 (万) of the project currency, and sort by latest, hot, amount or equity. Every card carries is_demo / listing_status: demo = platform demo data (not real businesses); listing=auto (default) shows live projects when any exist, otherwise demo. Returns brief cards with ids; use worldmoney_get_project for the full business plan.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -49,6 +49,7 @@ const TOOLS = [
         min: { type: 'number', description: 'Minimum amount sought (10k units of the stated currency).' },
         max: { type: 'number', description: 'Maximum amount sought (10k units of the stated currency).' },
         sort: { type: 'string', enum: ['latest', 'hot', 'amount', 'equity'], description: 'Sort order (default latest).' },
+        listing: { type: 'string', enum: ['auto', 'live', 'demo'], description: 'Data pool: live = real published projects, demo = clearly-labelled demo data, auto (default) = live if any live project exists, otherwise demo.' },
         page: { type: 'integer', minimum: 1, description: 'Page number, 1-based (default 1).' },
         per: { type: 'integer', minimum: 1, maximum: 40, description: 'Page size, 1-40 (default 10).' },
         lang: { type: 'string', enum: LANGS, description: 'Label language (default en).' },
@@ -75,7 +76,7 @@ const TOOLS = [
     name: 'worldmoney_search_investors',
     title: 'Search investors',
     description:
-      'Search active investors on WorldMoney (VC, PE, Angel, CVC, Family Office). Filter by keyword, type, industry focus and region. Returns brief cards with ids; use worldmoney_get_investor for thesis and portfolio.',
+      'Search investors on WorldMoney (VC, PE, Angel, CVC, Family Office). Filter by keyword, type, industry focus, region and whether they are currently accepting applications (accepting=true). Each card carries is_demo / listing_status, accepting and instruments (equity/debt/fund/strategic). Returns brief cards with ids; use worldmoney_get_investor for thesis and portfolio.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -83,6 +84,8 @@ const TOOLS = [
         type: { type: 'string', enum: ['VC', 'PE', 'Angel', 'CVC', 'Family Office'], description: 'Investor type.' },
         industry: { type: 'string', description: 'Industry focus keyword.' },
         region: { type: 'string', description: 'Region keyword, e.g. 中国 / Singapore.' },
+        accepting: { type: 'boolean', description: 'true = only investors currently accepting applications (Open); omit to include paused.' },
+        listing: { type: 'string', enum: ['auto', 'live', 'demo'], description: 'Data pool: live = real investors only, demo = clearly-labelled demo data, auto (default) = live if any live investor exists, otherwise demo.' },
         page: { type: 'integer', minimum: 1, description: 'Page number, 1-based (default 1).' },
         per: { type: 'integer', minimum: 1, maximum: 40, description: 'Page size, 1-40 (default 10).' },
         lang: { type: 'string', enum: LANGS, description: 'Label language (default en).' },
@@ -192,7 +195,7 @@ async function metaTool(args) {
       sitemap: `${SITE}/sitemap.xml`,
       github: 'https://github.com/highzo/worldmoney-mcp',
     },
-    note: 'WorldMoney is an open global financing information platform (projects, investors, AI agents), not a deal broker. Amounts are in units of 10,000 (万) of the stated currency.',
+    note: 'WorldMoney is an open global financing information platform (projects, investors, AI agents), not a deal broker. Amounts are in units of 10,000 (万) of the stated currency. listing_status: live = real submission, demo = platform demo data (is_demo=true). Investors expose accepting and instruments. Verification is tiered and not an endorsement.',
   };
 }
 
@@ -216,7 +219,9 @@ function projectCard(row, labels) {
     views: row.views,
     likes: row.likes,
     is_ai: row.is_ai,
-    verified: row.verified,
+    verified: row.is_demo ? false : row.verified,
+    is_demo: !!row.is_demo,
+    listing_status: row.listing_status || (row.is_demo ? 'demo' : 'live'),
     featured: row.featured,
     created_at: row.created_at,
     url: projectUrl(row.id),
@@ -235,20 +240,22 @@ async function searchProjectsTool(args) {
     sort: args.sort,
     min: args.min,
     max: args.max,
+    listing: args.listing || 'auto',
     page,
     per,
   };
   const [res, labels] = await Promise.all([apiGet('/api/feed', params, lang), labelsFor(lang)]);
   const rows = (res.rows || []).map((r) => projectCard(r, labels));
   return {
-    query: { q: args.q || '', industry: args.industry || '', stage: args.stage || '', region: args.region || '', sort: args.sort || 'latest', min: args.min ?? null, max: args.max ?? null },
+    query: { q: args.q || '', industry: args.industry || '', stage: args.stage || '', region: args.region || '', sort: args.sort || 'latest', min: args.min ?? null, max: args.max ?? null, listing: res.listing || args.listing || 'auto' },
     page: res.page || page,
     pages: res.pages || 1,
     per,
     total: res.total || 0,
     count: rows.length,
+    listing: res.listing || args.listing || 'auto',
     projects: rows,
-    note: 'amount_sought is in units of 10,000 (万) of the project currency. Use worldmoney_get_project with an id for the full plan.',
+    note: 'amount_sought is in units of 10,000 (万) of the project currency. listing="demo" rows have is_demo=true and are platform demo data, not real businesses; listing="live" rows are real user submissions (figures self-reported; verification is tiered and not an endorsement). Use worldmoney_get_project with an id for the full plan.',
   };
 }
 
@@ -267,7 +274,7 @@ async function getProjectTool(args) {
       url: projectUrl(p.id),
     },
     contact_note: 'Founder contact details are shown only to signed-in users on the website; this tool does not expose them.',
-    site_note: 'WorldMoney is a financing information platform, not a broker. Figures are self-reported by publishers; “verified” only means formal documents were submitted.',
+    site_note: 'WorldMoney is a financing information platform, not a broker. Figures are self-reported by publishers; verification is tiered (email / identity / company / financial documents submitted / business reviewed) and is not an endorsement or audit. is_demo=true rows are platform demo data, not real businesses. Projected returns are forecasts, not guarantees.',
   };
 }
 
@@ -286,8 +293,12 @@ function investorCard(row, labels) {
     currency: row.currency,
     views: row.views,
     likes: row.likes,
-    verified: row.verified,
+    verified: row.is_demo ? false : row.verified,
     is_ai: row.is_ai,
+    is_demo: !!row.is_demo,
+    listing_status: row.listing_status || (row.is_demo ? 'demo' : 'live'),
+    accepting: row.accepting !== false,
+    instruments: row.instruments || '',
     created_at: row.created_at,
     url: investorUrl(row.id),
   };
@@ -297,20 +308,22 @@ async function searchInvestorsTool(args) {
   const lang = normLang(args.lang);
   const per = Math.min(Math.max(parseInt(args.per, 10) || 10, 1), 40);
   const page = Math.max(parseInt(args.page, 10) || 1, 1);
+  const accepting = args.accepting === true ? '1' : undefined;
   const [res, labels] = await Promise.all([
-    apiGet('/api/investors', { q: args.q, type: args.type, industry: args.industry, region: args.region, page, per }, lang),
+    apiGet('/api/investors', { q: args.q, type: args.type, industry: args.industry, region: args.region, accepting, listing: args.listing || 'auto', page, per }, lang),
     labelsFor(lang),
   ]);
   const rows = (res.rows || []).map((r) => investorCard(r, labels));
   return {
-    query: { q: args.q || '', type: args.type || '', industry: args.industry || '', region: args.region || '' },
+    query: { q: args.q || '', type: args.type || '', industry: args.industry || '', region: args.region || '', accepting: accepting === '1', listing: res.listing || args.listing || 'auto' },
     page: res.page || page,
     pages: res.pages || 1,
     per,
     total: res.total || 0,
     count: rows.length,
+    listing: res.listing || args.listing || 'auto',
     investors: rows,
-    note: 'ticket_min / ticket_max are in units of 10,000 (万) of the stated currency (usually USD). Use worldmoney_get_investor for thesis and portfolio.',
+    note: 'ticket_min / ticket_max are in units of 10,000 (万) of the stated currency (usually USD). accepting=true means currently accepting applications; instruments lists investment types (equity/debt/fund/strategic). is_demo=true rows are platform demo data, not real investors; verification is tiered and not an endorsement. Use worldmoney_get_investor for thesis and portfolio.',
   };
 }
 
@@ -324,6 +337,7 @@ async function getInvestorTool(args) {
   return {
     investor: { ...v, url: investorUrl(v.id) },
     contact_note: 'Investor contact details are shown only to signed-in users on the website; this tool does not expose them.',
+    site_note: 'WorldMoney is a financing information platform, not a broker. accepting=true means the investor currently accepts applications (false = paused); instruments lists investment types. Verification reflects submitted identity/org materials only, not an endorsement. is_demo=true rows are platform demo data, not real investors.',
   };
 }
 
